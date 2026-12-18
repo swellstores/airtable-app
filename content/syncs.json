@@ -80,7 +80,7 @@
       "id": "date_from",
       "label": "Created on or after",
       "type": "date",
-      "description": "Optional. Leave empty to send every record."
+      "description": "Leave empty to send every record"
     },
     {
       "id": "sent",
@@ -208,7 +208,7 @@
                 "id": "date_from",
                 "label": "Created on or after",
                 "type": "date",
-                "description": "Optional. Leave empty to send every record."
+                "description": "Leave empty to send every record"
               }
             ]
           }

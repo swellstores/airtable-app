@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.swell.store/setting.json",
   "label": "Airtable",
-  "description": "Sync orders, line items, customers, products, variants, subscriptions, coupons and categories to an Airtable base. Create a personal access token at airtable.com/create/tokens with scopes data.records:read, data.records:write, schema.bases:read and schema.bases:write, and give it access to your base. Then run \"Create tables & columns\" from the Actions menu of this page, and \"Backfill all synced collections\" under Airtable syncs in the dashboard sidebar.",
+  "description": "Sync Swell records to an Airtable base. After saving, run \"Create tables & columns\" from the Actions menu, then \"Backfill all synced collections\" under Airtable syncs in the dashboard sidebar.",
   "actions": [
     {
       "id": "connection_test",
@@ -44,7 +44,7 @@
       "type": "short_text",
       "required": true,
       "placeholder": "app...",
-      "description": "Starts with \"app\". It's the part after airtable.com/ in the base's URL."
+      "description": "The part after airtable.com/ in the base's URL"
     },
     {
       "id": "collections",
@@ -98,7 +98,7 @@
       "type": "boolean",
       "ui": "toggle",
       "default": true,
-      "description": "Every 15 minutes, writes edits made in Airtable to Swell for the tables selected below. Turn off to stop reading Airtable; Swell changes still go to Airtable."
+      "description": "Every 15 minutes, writes Airtable edits to the tables below back to Swell. When off, Swell changes still go to Airtable."
     },
     {
       "id": "pull_collections",
@@ -129,7 +129,7 @@
           "label": "Categories: name, slug, active"
         }
       ],
-      "description": "Edits to these columns in Airtable are written to Swell within about 15 minutes, while Get updates from Airtable is on. The collection must also be synced. Changing a stock level adds a stock adjustment for the difference. Other columns stay read-only: edits to them are overwritten by the next Swell change. New rows and deleted rows in Airtable are not copied to Swell."
+      "description": "The collection must also be synced. A stock level edit adds a stock adjustment for the difference. Edits to other columns are overwritten by the next Swell change. New and deleted rows aren't copied to Swell."
     },
     {
       "type": "field_row",
@@ -243,15 +243,14 @@
       "default": 50,
       "min": 1,
       "max": 100,
-      "description": "Records (or order line items) sent per backfill step (1-100). Steps that hit Airtable's rate limit wait and retry automatically; lower the size if that happens often."
+      "description": "Records sent per backfill step. Lower it if backfills often wait on Airtable's rate limit."
     },
     {
       "id": "enabled",
       "label": "Enabled",
       "type": "boolean",
       "ui": "toggle",
-      "default": true,
-      "description": "Turns off all syncing without uninstalling the app"
+      "default": true
     }
   ]
 }

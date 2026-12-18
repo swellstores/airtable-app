@@ -27,7 +27,7 @@
 		{
 			"id": "write-back",
 			"title": "Edit in Airtable, update Swell",
-			"description": "Turn on Get updates from Airtable and pick the tables; edits to names, prices and stock reach Swell within about 5 minutes.",
+			"description": "Turn on Get updates from Airtable and pick the tables; edits to names, prices and stock reach Swell within about 15 minutes.",
 			"image_src": "assets/images/3-write-back.png"
 		},
 		{
